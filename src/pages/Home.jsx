@@ -65,23 +65,31 @@ const Home = () => {
             View All <ChevronRight size={18} />
           </div>
         </div>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
-          gap: '1rem'
-        }}>
+        <div
+          className="hide-scrollbar"
+          style={{
+            display: 'flex',
+            gap: '1rem',
+            overflowX: 'auto',
+            padding: '0.5rem 0',
+            msOverflowStyle: 'none',
+            scrollbarWidth: 'none'
+          }}
+        >
           {categories.map((cat) => (
             <div
               key={cat.name}
               onClick={() => navigate(`/products?category=${cat.name}`)}
               style={{
                 backgroundColor: 'white',
-                padding: '1.5rem 1rem',
+                padding: '1.25rem',
                 borderRadius: 'var(--radius)',
                 textAlign: 'center',
                 boxShadow: 'var(--shadow)',
                 cursor: 'pointer',
-                border: '1px solid transparent'
+                border: '1px solid transparent',
+                minWidth: '120px',
+                flex: '0 0 auto'
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-4px)';
